@@ -1,0 +1,639 @@
+<title>Site Axiome Labs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion (site vitrine B2B) : propre et osé, sur le modèle éditorial demandé par BRIAND
+   IDEA un document technique annoté : chaque réponse renvoie au passage surligné au feutre citron
+   PICTURE la vidéo de démo dans un cadre à bordure dégradée citron, puis des aperçus produit à chaque section
+   COLOUR blanc pur, encre vert très sombre, vert forêt #0d2b1f pour les bandes sombres, citron #c6f432 en accent
+   TYPE Geist 400 très serré pour les titres, Geist pour le texte, Geist Mono pour les détails techniques
+   LAYOUT clair et aéré : titre à gauche et vidéo à droite ; alternance de bandes claires et forêt ; téléphone : tout empilé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06110b);--ink:light-dark(#0b1a12,#eaf2e6);--mute:light-dark(#5b6860,#9db2a4);--rule:light-dark(#e3e9e0,#1b3426);--zone:light-dark(#f4f7f0,#0b1d14);--panel:light-dark(#ffffff,#0d2218);--acc:light-dark(#146c3c,#c6f432);--forest:#0d2b1f;--forest2:#164430;--lime:#c6f432;--lime2:#b4e21f;--onf:#eef6e6;--onfm:#a3bcab;--frule:#244d38;--hl:#c6f432;--hlt:#0b1a12;--tbd:light-dark(#b3006b,#ff8fc8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:Geist,system-ui,sans-serif}
+h1{font-size:clamp(44px,5.8vw,76px);line-height:.98;font-weight:400;letter-spacing:-.055em;margin:0 0 22px}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.02;font-weight:400;letter-spacing:-.045em;margin:0 0 16px}
+h3{font-size:18px;line-height:1.3;font-weight:500;letter-spacing:-.02em;margin:0 0 6px}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+.band{padding-block:clamp(64px,9vw,136px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);max-width:50ch;line-height:1.6}
+.pre{font-size:15px;color:var(--mute);margin-bottom:6px}
+.dark{background:var(--forest);color:var(--onf);--mute:var(--onfm);--rule:var(--frule);--acc:var(--lime);--tbd:#ff8fc8}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s;white-space:nowrap}
+.btn.pri{background:var(--forest);color:var(--lime)}
+.btn.pri:hover{background:var(--forest2);transform:translateY(-1px)}
+:root[data-theme=dark] .btn.pri,.dark .btn.pri{background:var(--lime);color:var(--forest)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--lime);color:var(--forest)}}
+.more{font-weight:500;text-decoration:none;color:var(--acc);font-size:15px}
+.more:hover{text-decoration:underline}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tbd{display:inline-block;font:600 12px/1 Geist,sans-serif;color:var(--tbd);border:1.5px dashed var(--tbd);border-radius:4px;padding:4px 7px;vertical-align:middle;white-space:nowrap}
+.tbdw{background:#fff;color:#b3006b;border-color:#b3006b}
+.tbdbox{border:2px dashed var(--tbd);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--tbd) 5%,transparent) 14px 28px)}
+.note{font-size:14px;color:var(--mute)}
+.mock{background:var(--lime);color:var(--forest);font-size:13px;text-align:center;padding:7px 16px;font-weight:500}
+/* navigation */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:-.03em;text-decoration:none;color:inherit;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+header .btn{min-height:38px;padding:0 16px;font-size:14px}
+@media(max-width:980px){nav{display:none}header .btn{margin-left:auto}}
+/* hero */
+.hero{display:grid;gap:48px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:64px}}
+.hero .lede{margin-bottom:28px}
+.frame{padding:9px;border-radius:20px;background:linear-gradient(135deg,#c6f432 0%,#e8f8b5 35%,#d3eadb 65%,#a9e04a 100%)}
+.dark .frame{background:linear-gradient(135deg,#c6f432 0%,#2c6b49 45%,#164430 70%,#c6f432 100%)}
+.player{position:relative;border-radius:13px;overflow:hidden;background:var(--panel)}
+.player .app{pointer-events:none}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,17,11,0) 40%,rgba(6,17,11,.55))}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--lime);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px rgba(198,244,50,.28);transition:transform .15s}
+.bigplay:hover{transform:translate(-50%,-50%) scale(1.06)}
+.bigplay svg{width:30px;height:30px;margin-left:5px}
+.vmsg{position:absolute;left:50%;top:calc(50% + 62px);transform:translateX(-50%);background:#fff;color:#b3006b;border:1.5px dashed #b3006b;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff;font:500 12px "Geist Mono",monospace}
+.ctrl svg{width:15px;height:15px;flex:none}
+.prog{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.vcap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.app{--ink:light-dark(#0b1a12,#eaf2e6);--mute:light-dark(#5b6860,#9db2a4);--rule:light-dark(#e3e9e0,#1b3426);--zone:light-dark(#f4f7f0,#0b1d14);color:var(--ink);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:420px;font-size:13px}
+.chat{padding:16px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:12px;line-height:1.55}
+.bar{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mute);padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.bar i{width:7px;height:7px;border-radius:50%;background:#1fa463;flex:none}
+.q{align-self:flex-end;background:var(--forest);color:var(--onf);border-radius:12px 12px 3px 12px;padding:9px 12px;max-width:92%}
+.a p{margin:0 0 9px}
+.cite{font:600 11px/1 "Geist Mono",monospace;background:var(--hl);color:var(--hlt);border:0;border-radius:4px;padding:3px 5px;margin:0 2px;vertical-align:1px}
+.cite[aria-pressed=true]{background:var(--forest);color:var(--lime)}
+.ask{margin-top:auto;border:1px solid var(--rule);border-radius:999px;padding:9px 14px;color:var(--mute);font-size:12px}
+.doc{background:var(--zone);padding:16px;display:flex;flex-direction:column;gap:9px}
+.fn{font:500 11.5px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.fn span{color:var(--mute)}
+.page{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px 14px 20px;flex:1;line-height:1.6;color:var(--mute)}
+.page h4{font:600 12.5px Geist,sans-serif;color:var(--ink);margin:0 0 8px}
+.page p{margin:0 0 8px;font-size:12px}
+.page mark{background:var(--hl);color:var(--hlt);padding:1px 2px;box-shadow:0 0 0 2px var(--hl)}
+.gl{height:6px;border-radius:3px;background:var(--rule);margin:7px 0}
+@media(max-width:640px){.player .doc{display:none}.app{grid-template-columns:minmax(0,1fr);min-height:360px}.chat{border-right:0}.ask{display:none}.bigplay{width:72px;height:72px}}
+/* sources et chiffres */
+.srcs{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 28px;padding-block:8px 40px;border-bottom:1px solid var(--rule)}
+.chip{display:flex;align-items:center;gap:9px;font-weight:500;font-size:17px;letter-spacing:-.02em;white-space:nowrap;color:var(--mute)}
+.chip svg{width:22px;height:22px;flex:none}
+.srcnote{display:flex;justify-content:center;margin-top:-26px;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:44px;text-align:center}
+.stats b{display:block;font:400 clamp(40px,4.6vw,60px)/1 Geist,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.stats span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px}.srcs{justify-content:flex-start}}
+/* aperçu + accordéon */
+.split{display:grid;gap:48px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px}.split.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.split.rev>.media{order:2}}
+.shead{margin-bottom:44px}
+.win{background:var(--panel);color:var(--ink);border-radius:13px;overflow:hidden;font-size:14px;min-height:290px}
+.wt{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--rule);font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.wb{padding:18px 20px;display:grid;gap:12px}
+.ex{font-size:12px;color:var(--mute)}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.wr:last-child{border-bottom:0}
+.wr small{display:block;color:var(--mute);font-size:12px}
+.pill{font:600 11px/1 Geist,sans-serif;padding:5px 9px;border-radius:999px;background:var(--zone);white-space:nowrap}
+.pill.ok{background:var(--lime);color:var(--forest)}
+.pill.no{background:transparent;border:1px solid var(--rule);color:var(--mute)}
+.wr.off{opacity:.45}
+.mt{width:100%;border-collapse:collapse;font-size:13px}
+.mt th,.mt td{padding:8px;border-bottom:1px solid var(--rule);text-align:left}
+.mt th{border-bottom:1.5px solid var(--ink);font-weight:600}
+.mt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.mt tr.hit td{background:color-mix(in srgb,var(--lime) 55%,transparent)}
+.fx{font:italic 17px/1.3 "Times New Roman",serif;text-align:center;padding:9px;background:var(--zone);border-radius:8px}
+.acc{display:grid;border-top:1px solid var(--rule)}
+.fi{all:unset;cursor:pointer;display:grid;gap:6px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.fi b{font:500 17px/1.3 Geist,sans-serif;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:12px}
+.fi b::after{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:4px 4px 0 0;flex:none;transition:transform .2s}
+.fi span{display:none;color:var(--mute);font-size:15px;max-width:50ch}
+.fi[aria-selected=true] b::after{transform:rotate(-135deg);margin-top:8px}
+.fi[aria-selected=true] span{display:block}
+.fi[aria-selected=true] span::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--lime);margin-top:14px}
+.fi:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* cas d'usage */
+.ticks{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:15px}
+.ticks li{padding-left:26px;position:relative;color:var(--mute)}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:2px;background:var(--lime)}
+.vid{aspect-ratio:16/10;position:relative;overflow:hidden;background:#0a2016;color:#fff;display:grid;place-items:center;border-radius:13px}
+.vid svg.bgv{position:absolute;inset:0;width:100%;height:100%}
+.vid .vl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--onf)}
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:52px;border-left:1px solid var(--rule)}
+.step{border-right:1px solid var(--rule);padding:4px 22px 0;display:flex;flex-direction:column}
+.step .num{font:400 15px "Geist Mono",monospace;color:var(--mute);margin-bottom:34px}
+.step .ill{height:150px;margin:26px 0 22px}
+.step .ill svg{width:100%;height:100%}
+.step p{font-size:14px;color:var(--mute);margin:0}
+.step .when{font:500 12px "Geist Mono",monospace;color:var(--acc);margin-top:10px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr);border-left:0}.step{border-right:0;border-top:1px solid var(--rule);padding:22px 0 0}.step .num{margin-bottom:12px}.step .ill{height:120px;max-width:260px}}
+/* journée type */
+.ghead{display:grid;gap:12px 56px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:900px){.ghead{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.ghead p{margin:0}}
+.day{margin-top:48px;display:grid;gap:12px}
+.axis,.lane{display:grid;grid-template-columns:10rem repeat(20,minmax(0,1fr));align-items:stretch}
+.axis{font:500 12px "Geist Mono",monospace;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.axis span{grid-row:1;white-space:nowrap;border-left:1px solid var(--rule);padding-left:6px}
+.axis .end{grid-column:21/span 1;border-left:0;text-align:right;padding:0}
+.a0{grid-column:2/span 4}.a1{grid-column:6/span 4}.a2{grid-column:10/span 4}.a3{grid-column:14/span 4}.a4{grid-column:18/span 3}
+.who{font-weight:500;font-size:15px;align-self:center;padding-right:12px}
+.blk{border-radius:10px;padding:14px 16px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
+.blk b{font-weight:500;font-size:16px;letter-spacing:-.01em}
+.blk span{font-size:14px}
+.blk.hand{background:repeating-linear-gradient(135deg,var(--zone) 0 10px,color-mix(in srgb,var(--rule) 70%,var(--zone)) 10px 20px)}
+.blk.hand span{color:var(--mute)}
+.blk.ax{background:var(--forest);color:var(--lime);align-items:center;text-align:center;padding:14px 4px;margin-right:6px}
+.blk.free{background:var(--lime);color:var(--forest)}
+@media(max-width:700px){.axis,.lane{grid-template-columns:repeat(20,minmax(0,1fr))}.a0{grid-column:1/span 5}.a1{grid-column:5/span 4}.a2{grid-column:9/span 4}.a3{grid-column:13/span 4}.a4{grid-column:17/span 3}.axis .end{grid-column:20/span 1}.axis span{font-size:11px;padding-left:3px}.who{grid-column:1/-1;padding:0 0 4px}.lane .blk.hand{grid-column:1/-1!important}.lane .blk.ax{grid-column:2/span 4!important;margin-right:4px}.lane .blk.ax b{font-size:13px;white-space:nowrap}.lane .blk.free{grid-column:6/-1!important}.blk{padding:12px}}
+.pairs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:40px}
+.pair{border:1px solid var(--rule);border-radius:16px;padding:22px}
+.pair h3{font-size:16px}
+.nums{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 8px}
+.nums s{font-size:18px;color:var(--mute);text-decoration-thickness:1.5px;white-space:nowrap}
+.nums b{font:400 clamp(34px,3.6vw,44px)/1 Geist,sans-serif;letter-spacing:-.05em;white-space:nowrap;background:var(--lime);color:var(--forest);padding:3px 10px;border-radius:8px}
+.pair p{font-size:14px;color:var(--mute);margin:0}
+/* sécurité */
+.guar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--frule)}
+.guar div{padding:24px 24px 24px 0;border-bottom:1px solid var(--frule)}
+.guar div:nth-child(odd){border-right:1px solid var(--frule)}
+.guar div:nth-child(even){padding-left:24px}
+.guar svg{width:24px;height:24px;color:var(--lime);margin-bottom:10px}
+.guar p{font-size:14px;color:var(--onfm);margin:0}
+@media(max-width:560px){.guar{grid-template-columns:minmax(0,1fr)}.guar div:nth-child(odd){border-right:0}.guar div:nth-child(even){padding-left:0}}
+.limits{margin-top:28px;font-size:14px;color:var(--onfm);max-width:60ch}
+.limits b{color:var(--onf);font-weight:500}
+/* tarifs */
+.prices{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:48px}
+.card{border:1px solid var(--rule);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.card.main{background:var(--forest);color:var(--onf);border-color:var(--forest);--mute:var(--onfm)}
+.card .big{font:400 clamp(32px,3.4vw,44px)/1.05 Geist,sans-serif;letter-spacing:-.05em;margin:14px 0 4px;white-space:nowrap}
+.card.main .big{color:var(--lime)}
+.card .unit{color:var(--mute);font-size:14px}
+.card ul{margin:20px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:8px}
+.card li{padding-left:22px;position:relative;color:var(--mute)}
+.card li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:2px;background:var(--lime)}
+.card .sp{flex:1;min-height:26px}
+.card .btn{align-self:flex-start}
+.card.main .btn{background:var(--lime);color:var(--forest)}
+.scroll{overflow-x:auto;margin-top:30px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* secteurs en cartes */
+.cards{display:grid;gap:28px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:44px}
+.sc{text-decoration:none;color:inherit;display:grid;gap:12px;align-content:start}
+.thumb{aspect-ratio:16/10;border-radius:12px;overflow:hidden;position:relative;background:var(--zone)}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.sc h3{font-size:18px;margin:4px 0 0}
+.sc p{font-size:14px;color:var(--mute);margin:0}
+.sc .more{margin-top:2px}
+a.sc:hover h3{text-decoration:underline}
+/* témoignage */
+.testi{padding:30px;border-radius:16px;display:grid;gap:14px;max-width:860px}
+.testi .tbd{justify-self:start}
+.testi q{font:400 clamp(22px,2.4vw,30px)/1.3 Geist,sans-serif;letter-spacing:-.03em;quotes:"« " " »"}
+/* FAQ */
+.faq{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.faq{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+details{border-bottom:1px solid var(--rule);padding:20px 0}
+details:first-child{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:500;font-size:17px;letter-spacing:-.015em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:5px 4px 0 0;flex:none}
+details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+details p{margin:10px 0 0;color:var(--mute);font-size:15px}
+/* fin de page */
+.close{text-align:center}
+.close h2{font-size:clamp(36px,4.4vw,58px);max-width:18ch;margin-inline:auto}
+.close .lede{margin:0 auto 34px}
+form{max-width:640px;margin:0 auto;text-align:left;border:1px solid var(--rule);border-radius:18px;padding:24px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,textarea{font:16px Geist,sans-serif;padding:12px 13px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 45%,transparent)}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.ok{grid-column:1/-1;background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px}
+.mail{margin:18px auto 0;font-size:15px;color:var(--mute)}
+/* pied de page */
+footer.dark{padding-bottom:28px}
+.foot{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));font-size:14px}
+.foot b{display:block;margin-bottom:10px;font:500 12px "Geist Mono",monospace;color:var(--onfm)}
+.foot a{display:block;color:var(--onf);text-decoration:none;margin-bottom:6px}
+.foot a:hover{color:var(--lime)}
+.foot a.brand{display:flex;margin-bottom:12px}
+.mark{margin-top:clamp(56px,8vw,110px)}
+.mark svg{display:block;width:100%;height:auto}
+.mark text{font-family:Geist,sans-serif;font-weight:600;fill:var(--lime);letter-spacing:-.05em}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--onfm);margin-top:16px;padding-top:14px;border-top:1px solid var(--frule)}
+/* page secteur */
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:20px}
+.crumbs a{color:var(--acc);text-decoration:none;font-weight:500}
+.orch{border-radius:13px;overflow:hidden;min-height:400px;position:relative}
+.orch>svg{position:absolute;inset:0;width:100%;height:100%}
+.qs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:44px}
+.qs div{border:1px solid var(--rule);border-radius:14px;padding:20px}
+.qs q{display:block;font-weight:500;letter-spacing:-.015em;quotes:"« " " »";margin-bottom:6px}
+.qs span{font-size:14px;color:var(--mute)}
+.stack th:first-child{width:26%}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:500;color:var(--mute)}}
+.trio{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:44px;border-top:1px solid var(--rule);padding-top:28px}
+.trio p{font-size:15px;color:var(--mute);margin:0}
+</style>
+
+<div class="mock">Maquette de travail. Les éléments marqués <b>Provisoire</b> sont des exemples à remplacer avant mise en ligne.</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#accueil" aria-label="Axiome Labs, accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0d2b1f"/><path d="M9 23 16 8l7 15" fill="none" stroke="#c6f432" stroke-width="3.2" stroke-linejoin="round"/><rect x="11.5" y="17" width="9" height="3.4" rx="1" fill="#c6f432"/></svg>Axiome Labs</a>
+  <nav aria-label="Navigation principale"><a href="#produit">Produit</a><a href="#cas">Cas d'usage</a><a href="#securite">Sécurité</a><a href="#tarifs">Tarifs</a><a href="#secteurs">Secteurs</a><a href="#faq">FAQ</a></nav>
+  <a class="btn pri" href="#contact">Nous contacter</a>
+</div></header>
+
+<main id="home">
+<section class="band" id="accueil" style="padding-bottom:clamp(48px,6vw,80px)"><div class="wrap hero">
+  <div>
+    <h1>Interrogez vos documents. Obtenez la source.</h1>
+    <p class="lede">Un assistant IA branché sur vos CCTP, études, normes et archives. Chaque réponse cite le passage exact dont elle vient. Hébergé en Europe, sans conservation de vos données.</p>
+    <a class="btn pri" href="#contact">Nous contacter</a>
+  </div>
+  <div>
+    <div class="frame"><div class="player">
+      <div class="app" aria-hidden="true">
+        <div class="chat">
+          <div class="bar"><i></i>Espace « Appel d'offres Lycée Vauban » · 214 documents</div>
+          <div class="q">Quelles exigences de sécurité incendie s'appliquent aux portes du lot 03 ?</div>
+          <div class="a">
+            <p>Les blocs-portes des locaux à risques moyens doivent être coupe-feu <b>EI 30</b>, avec ferme-porte et signalétique <span class="cite" aria-pressed="true">1</span>.</p>
+            <p>Les portes recoupant les circulations doivent être <b>E 30-C</b>, maintenues ouvertes par un dispositif asservi à la détection incendie <span class="cite">2</span>.</p>
+            <p>Les procès-verbaux de classement sont à fournir avant la pose <span class="cite">3</span>.</p>
+          </div>
+          <div class="ask">Posez une question sur vos documents…</div>
+        </div>
+        <div class="doc">
+          <div class="fn">CCTP_Lot03_Menuiseries_int.pdf<span>p. 14 · art. 3.4.2</span></div>
+          <div class="page"><div class="gl" style="width:45%"></div><div class="gl" style="width:88%"></div><div class="gl" style="width:72%"></div><h4 style="margin-top:14px">3.4.2 Blocs-portes coupe-feu</h4><p>Les blocs-portes desservant les locaux à risques moyens seront <mark>de degré coupe-feu EI 30, équipés d'un ferme-porte et d'une signalétique « Porte coupe-feu à maintenir fermée »</mark>. La quincaillerie sera compatible avec le classement du bloc-porte.</p><div class="gl" style="width:92%"></div><div class="gl" style="width:80%"></div><div class="gl" style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="scrim"></div>
+      <button class="bigplay" id="bigplay" aria-label="Lire la vidéo de démonstration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" fill="#0d2b1f"/></svg></button>
+      <div class="vmsg" id="vmsg" hidden>Vidéo de démonstration à intégrer</div>
+      <div class="ctrl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg><span>0:00</span><div class="prog"></div><span>2:00</span><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+    </div></div>
+    <div class="vcap"><span>Démo : un CCTP analysé de bout en bout, en 2 minutes</span><span class="tbd">Vidéo à intégrer</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-block:0 clamp(64px,9vw,120px)"><div class="wrap">
+  <div class="srcs" aria-label="Sources connectées">
+    <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 10-4 7H6l-4-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Google Drive</div>
+    <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="16" r="5" fill="currentColor"/></svg>SharePoint</div>
+    <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Serveur NAS</div>
+    <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14L6 19h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Zotero</div>
+    <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Outlook et IMAP</div>
+    <div class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Dépôt de fichiers</div>
+  </div>
+  <div class="srcnote" style="margin-top:12px"><span class="tbd">Provisoire : liste à ajuster aux connecteurs livrés</span></div>
+  <div class="stats">
+    <div><b>100 %</b><span>des données hébergées dans l'UE</span></div>
+    <div><b>0</b><span>donnée conservée par le modèle</span></div>
+    <div><b>3 sem.</b><span>pour une mise en service, en général</span></div>
+    <div><b>1 500 €</b><span>HT pour démarrer, pilote inclus</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="produit" style="padding-top:0"><div class="wrap">
+  <div class="shead"><div class="pre">Rien à installer.</div><h2>Configuré pour vous dès le premier jour.</h2></div>
+  <div class="split">
+    <div class="media"><div class="frame"><div class="win" id="fview" aria-live="polite">
+      <div data-p="0"><div class="wt"><span>Réponse</span><span>3 sources</span></div><div class="wb">
+        <div>La garantie de parfait achèvement court <b>un an</b> à compter de la réception <span class="cite">1</span>. Les réserves sont levées dans le délai fixé au procès-verbal <span class="cite">2</span>.</div>
+        <div class="page" style="flex:none"><p style="margin:0;font-size:13px">… l'entrepreneur est tenu à la garantie de parfait achèvement <mark>pendant un délai d'un an à compter de la réception</mark>, conformément à l'article 1792-6 du Code civil …</p></div>
+        <div class="ex">CCAP_Lycee_Vauban.pdf · p. 11 · art. 18.2 (exemple fictif)</div></div></div>
+      <div data-p="1" hidden><div class="wt"><span>Rapport_essais_2024_scan.pdf</span><span>p. 7</span></div><div class="wb">
+        <div class="scroll" style="margin:0"><table class="mt"><thead><tr><th>Essai</th><th>Dose (mg/L)</th><th>Turbidité (NTU)</th></tr></thead><tbody><tr><td>Témoin</td><td class="n">0</td><td class="n">42,0</td></tr><tr class="hit"><td>Enzyme A</td><td class="n">20</td><td class="n">6,8</td></tr><tr><td>Enzyme B</td><td class="n">20</td><td class="n">11,3</td></tr></tbody></table></div>
+        <div class="fx">η = (T<sub>0</sub> − T) / T<sub>0</sub> = 0,84</div>
+        <div class="ex">Tableau et formule lus sur un scan, puis cités dans la réponse (exemple fictif)</div></div></div>
+      <div data-p="2" hidden><div class="wt"><span>Vue d'un membre du groupe « Études »</span><span>Droits repris</span></div><div class="wb" style="gap:0">
+        <div class="wr"><div>CCTP_Lot03_Menuiseries_int.pdf<small>Dossier Appels d'offres</small></div><span class="pill ok">Accessible</span></div>
+        <div class="wr"><div>Notes_de_calcul_structure.xlsx<small>Dossier Études</small></div><span class="pill ok">Accessible</span></div>
+        <div class="wr off"><div>Grille_tarifaire_2027.xlsx<small>Dossier Direction</small></div><span class="pill no">Masqué</span></div>
+        <div class="wr off"><div>Contrats_fournisseurs.pdf<small>Dossier Achats</small></div><span class="pill no">Masqué</span></div></div></div>
+      <div data-p="3" hidden><div class="wt"><span>Sources connectées</span><span>Synchronisation auto</span></div><div class="wb" style="gap:0">
+        <div class="wr"><div>Google Drive<small>1 248 fichiers</small></div><span class="pill ok">À jour</span></div>
+        <div class="wr"><div>SharePoint « Projets »<small>3 902 fichiers</small></div><span class="pill ok">À jour</span></div>
+        <div class="wr"><div>Serveur NAS<small>612 fichiers</small></div><span class="pill">Indexation 82 %</span></div>
+        <div class="wr"><div>Zotero « Bibliographie R&amp;D »<small>318 références</small></div><span class="pill ok">À jour</span></div>
+        <div class="ex" style="margin-top:10px">Volumes d'exemple</div></div></div>
+    </div></div></div>
+    <div class="acc" role="tablist" aria-label="Fonctionnalités">
+      <button class="fi" role="tab" aria-selected="true" data-p="0"><b>Citations cliquables</b><span>Chaque affirmation renvoie au passage exact du document, ouvert et surligné à côté de la réponse.</span></button>
+      <button class="fi" role="tab" aria-selected="false" data-p="1"><b>Tableaux, scans et formules</b><span>Les PDF scannés, les tableaux de résultats et les formules scientifiques sont lus et deviennent interrogeables.</span></button>
+      <button class="fi" role="tab" aria-selected="false" data-p="2"><b>Droits d'accès respectés</b><span>Chacun ne voit que les documents auxquels il a déjà accès dans vos outils. Rien à redéfinir.</span></button>
+      <button class="fi" role="tab" aria-selected="false" data-p="3"><b>Sources toujours à jour</b><span>Un fichier ajouté ou modifié dans Drive, SharePoint, le NAS ou Zotero est pris en compte automatiquement.</span></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="cas"><div class="wrap split rev">
+  <div class="media"><div class="frame"><div class="vid">
+    <svg class="bgv" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".07"><rect x="50" y="50" width="240" height="310" rx="4"/><rect x="330" y="80" width="260" height="260" rx="4"/></g><g fill="#fff" opacity=".18"><rect x="74" y="80" width="150" height="8" rx="3"/><rect x="74" y="102" width="180" height="6" rx="3"/><rect x="74" y="116" width="170" height="6" rx="3"/><rect x="74" y="130" width="120" height="6" rx="3"/></g><rect x="74" y="160" width="180" height="10" rx="2" fill="#c6f432" opacity=".85"/><g stroke="#fff" opacity=".2"><path d="M350 120h220M350 160h220M350 200h220M350 240h220M350 280h220M440 100v220M510 100v220"/></g><g fill="#c6f432"><circle cx="545" cy="140" r="6"/><circle cx="545" cy="180" r="6"/><circle cx="545" cy="260" r="6"/></g></svg>
+    <button class="bigplay" style="position:relative;left:auto;top:auto;transform:none" aria-label="Lire la démo analyse de CCTP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" fill="#0d2b1f"/></svg></button>
+    <div class="vl"><span>Démo : du CCTP à la matrice de conformité</span><span class="tbd tbdw">Vidéo à intégrer</span></div>
+  </div></div></div>
+  <div>
+    <div class="pre">Appels d'offres</div>
+    <h2>Un CCTP de 150 pages devient une matrice de conformité.</h2>
+    <p class="lede">Déposez le dossier de consultation. L'assistant relève chaque exigence, la classe par lot et renvoie à l'article d'origine.</p>
+    <ul class="ticks">
+      <li>Exigences techniques, administratives et de délais, sans oubli</li>
+      <li>Matrice exportable, article par article</li>
+      <li>Questions directes au dossier, réponses citées</li>
+    </ul>
+    <p class="note" style="margin-bottom:18px">Pour les bureaux d'études, le BTP et les industriels qui répondent aux marchés.</p>
+    <a class="more" href="#contact">Nous contacter →</a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div class="media"><div class="frame"><div class="vid">
+    <svg class="bgv" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".09"><rect x="90" y="70" width="140" height="200" rx="3" transform="rotate(-6 160 170)"/><rect x="210" y="60" width="140" height="200" rx="3"/><rect x="330" y="70" width="140" height="200" rx="3" transform="rotate(5 400 170)"/></g><g fill="#fff" opacity=".2"><rect x="226" y="84" width="100" height="7" rx="3"/><rect x="226" y="100" width="108" height="5" rx="2"/><rect x="226" y="112" width="90" height="5" rx="2"/></g><text x="240" y="176" fill="#fff" opacity=".35" font-size="22" font-family="serif" font-style="italic">∫ f(x) dx</text><rect x="226" y="200" width="100" height="9" rx="2" fill="#c6f432" opacity=".85"/><g fill="#c6f432"><rect x="492" y="100" width="22" height="16" rx="3"/><rect x="492" y="130" width="22" height="16" rx="3"/><rect x="492" y="160" width="22" height="16" rx="3"/></g><g fill="#fff" opacity=".22"><rect x="524" y="105" width="70" height="6" rx="3"/><rect x="524" y="135" width="56" height="6" rx="3"/><rect x="524" y="165" width="64" height="6" rx="3"/></g></svg>
+    <button class="bigplay" style="position:relative;left:auto;top:auto;transform:none" aria-label="Lire la démo recherche bibliographique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" fill="#0d2b1f"/></svg></button>
+    <div class="vl"><span>Démo : interroger un corpus scientifique</span><span class="tbd tbdw">Vidéo à intégrer</span></div>
+  </div></div></div>
+  <div>
+    <div class="pre">Recherche bibliographique</div>
+    <h2>Tout votre corpus scientifique, interrogeable.</h2>
+    <p class="lede">Connectez Zotero ou vos dossiers d'articles. L'assistant synthétise ce que disent les publications et cite chaque référence, page à l'appui.</p>
+    <ul class="ticks">
+      <li>Synthèses avec références cliquables vers la page exacte</li>
+      <li>Tableaux de résultats et formules compris</li>
+      <li>Études qui se contredisent ou se complètent, repérées</li>
+    </ul>
+    <p class="note" style="margin-bottom:18px">Pour les équipes R&amp;D, les instituts techniques, les laboratoires et les cabinets de conseil.</p>
+    <a class="more" href="#contact">Nous contacter →</a>
+  </div>
+</div></section>
+
+<section class="band" id="methode" style="padding-top:0"><div class="wrap">
+  <h2>En service en quelques semaines.</h2>
+  <p class="lede">Vos documents restent où ils sont. Nous connectons, indexons et réglons l'assistant sur vos vraies questions avant de l'ouvrir à l'équipe.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Cadrage</h3><div class="ill" data-ill="0"></div><p>Vos sources, vos utilisateurs et 20 à 30 questions réelles avec leur bonne réponse : notre jeu de test.</p><div class="when">Semaine 1</div></div>
+    <div class="step"><div class="num">2</div><h3>Connexion</h3><div class="ill" data-ill="1"></div><p>Vous autorisez l'accès à vos sources. Les droits d'accès existants sont repris tels quels.</p><div class="when">Semaine 1</div></div>
+    <div class="step"><div class="num">3</div><h3>Indexation et réglage</h3><div class="ill" data-ill="2"></div><p>Lecture des documents, scans et tableaux compris. Réglage du vocabulaire métier jusqu'au seuil de qualité.</p><div class="when">Semaine 2</div></div>
+    <div class="step"><div class="num">4</div><h3>Ouverture</h3><div class="ill" data-ill="3"></div><p>Formation d'une heure, mise en service pour l'équipe, puis bilan chiffré à 30 jours.</p><div class="when">Semaine 3</div></div>
+  </div>
+</div></section>
+
+<section class="band" id="gains" style="padding-top:0"><div class="wrap">
+  <div class="ghead">
+    <h2>Le CCTP est relevé avant 10 h. La journée reste à vous.</h2>
+    <p class="lede">Lire 150 pages pour relever les exigences prend une journée. Avec l'assistant, la matrice est prête et relue dans la matinée.</p>
+  </div>
+  <div class="day" role="img" aria-label="Une journée de 8 h à 18 h : à la main, le relevé du CCTP occupe toute la journée ; avec l'assistant, il prend de 8 h 30 à 10 h, le reste de la journée est libéré.">
+    <div class="axis"><span class="a0">8 h</span><span class="a1">10 h</span><span class="a2">12 h</span><span class="a3">14 h</span><span class="a4">16 h</span><span class="end">18 h</span></div>
+    <div class="lane"><span class="who">À la main</span><div class="blk hand" style="grid-column:2/span 20"><b>Lecture et relevé des exigences</b><span>150 pages, une journée entière</span></div></div>
+    <div class="lane"><span class="who">Avec Axiome Labs</span><div class="blk ax" style="grid-column:3/span 3"><b>1 h 30</b></div><div class="blk free" style="grid-column:6/span 16"><b>Temps libéré</b><span>Chiffrage, mémoire technique, visite de site</span></div></div>
+  </div>
+  <div class="pairs">
+    <div class="pair"><h3>État de l'art sur 300 articles</h3><div class="nums"><s>5 jours</s><b>1 jour</b></div><p>Synthèse citée, référence par référence.</p></div>
+    <div class="pair"><h3>Question technique d'un collègue</h3><div class="nums"><s>30 min</s><b>2 min</b></div><p>La réponse et la page source, sans déranger l'expert.</p></div>
+    <div class="pair"><h3>Préparation d'un audit qualité</h3><div class="nums"><s>2 jours</s><b>½ journée</b></div><p>Les preuves rassemblées depuis des dizaines de fichiers.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px"><span class="tbd">Provisoire</span> Ordres de grandeur estimés, non mesurés. À remplacer par les résultats chiffrés des premiers pilotes.</p>
+</div></section>
+
+<section class="band dark" id="securite"><div class="wrap split rev" style="align-items:start">
+  <div class="guar media">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="19" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/><circle cx="7" cy="7" r="1.3"/><circle cx="17" cy="17" r="1.3"/><circle cx="17" cy="7" r="1.3"/><circle cx="7" cy="17" r="1.3"/></g></svg><h3>Hébergement 100 % UE</h3><p>Serveurs et stockage dans l'Union européenne. Contrat de sous-traitance RGPD (DPA) fourni.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v11H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.6"/></svg><h3>Mistral, sans conservation</h3><p>Modèles Mistral AI sous clause Zero Data Retention : rien n'est gardé par le fournisseur.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="8" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="8" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><h3>Clients cloisonnés</h3><p>Chaque client a son espace isolé. Les documents d'une entreprise ne sont jamais visibles d'une autre.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><h3>Droits d'accès fins</h3><p>Chacun ne voit que les documents auxquels il a déjà accès dans Drive ou SharePoint.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="11" width="9" height="3" fill="currentColor"/></svg><h3>Citations vérifiables</h3><p>Chaque affirmation renvoie au passage source, pour vérifier avant de décider.</p></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 14H7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7h16M9.5 7V4h5v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><h3>Aucun entraînement</h3><p>Vos données n'entraînent aucun modèle. Restituées et supprimées en fin de contrat.</p></div>
+  </div>
+  <div>
+    <div class="pre">Sécurité</div>
+    <h2>Vos documents restent les vôtres.</h2>
+    <p class="lede">Un CCTP en cours, des résultats d'essais ou des assemblages maison sont confidentiels. La sécurité fait partie du produit, pas d'une option.</p>
+    <p class="limits"><b>Ce que l'assistant ne fait pas.</b> Il peut se tromper : c'est pour cela qu'il cite toujours ses sources. Il ne remplace ni l'avis d'un expert, ni un conseil juridique.</p>
+  </div>
+</div></section>
+
+<section class="band" id="tarifs"><div class="wrap">
+  <div class="pre">Tarifs</div>
+  <h2>Des prix affichés. Un pilote pour commencer.</h2>
+  <p class="lede">Une mise en place facturée une fois, pilote inclus, puis un abonnement mensuel tout compris.</p>
+  <div class="prices">
+    <div class="card main">
+      <h3>Mise en place et pilote</h3>
+      <div class="big">1 500 à 3 500 €</div><div class="unit">HT, payé une fois</div>
+      <ul><li>Cadrage et jeu de questions test</li><li>Connexion des sources, indexation</li><li>Réglage sur votre vocabulaire métier</li><li>Formation et bilan chiffré à 30 jours</li></ul>
+      <div class="sp"></div><a class="btn pri" href="#contact">Nous contacter</a>
+    </div>
+    <div class="card">
+      <h3>Abonnement</h3>
+      <div class="big">250 à 600 €</div><div class="unit">HT par mois</div>
+      <ul><li>Hébergement UE et modèles Mistral</li><li>Mise à jour continue des documents</li><li>Suivi de la qualité des réponses</li><li>Support inclus</li></ul>
+      <div class="sp"></div><a class="btn pri" href="#contact">Nous contacter</a>
+    </div>
+    <div class="card">
+      <h3>Sur devis</h3>
+      <div class="big">Sur mesure</div><div class="unit">selon le périmètre</div>
+      <ul><li>Plus de 30 000 pages ou instance dédiée</li><li>Numérisation d'archives papier</li><li>Projets collectifs : fédérations, interprofessions</li></ul>
+      <div class="sp"></div><a class="btn pri" href="#contact">Nous contacter</a>
+    </div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Exemple</th><th>Volume</th><th>Utilisateurs</th><th>Mise en place</th><th>Abonnement</th></tr></thead>
+    <tbody>
+      <tr><td>Bureau d'études, un service</td><td class="n">≈ 5 000 pages</td><td class="n">10</td><td class="n">1 500 € HT</td><td class="n">250 € HT / mois</td></tr>
+      <tr><td>Équipe R&amp;D ou cabinet</td><td class="n">≈ 30 000 pages</td><td class="n">40</td><td class="n">3 500 € HT</td><td class="n">600 € HT / mois</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px">Le prix varie selon le volume de documents, le nombre de sources et d'utilisateurs, et le quota de questions.</p>
+</div></section>
+
+<section class="band" id="secteurs" style="padding-top:0"><div class="wrap">
+  <h2>Secteurs</h2>
+  <div class="cards">
+    <div class="sc"><div class="thumb" data-th="0"></div><h3>BTP et bureaux d'études</h3><p>CCTP, DCE, normes, DTU, retours d'expérience chantier.</p></div>
+    <div class="sc"><div class="thumb" data-th="1"></div><h3>R&amp;D et instituts techniques</h3><p>Publications, comptes rendus d'essais, brevets, cahiers de laboratoire.</p></div>
+    <div class="sc"><div class="thumb" data-th="2"></div><h3>Cabinets de conseil</h3><p>Livrables passés, études sectorielles, veille, propositions.</p></div>
+    <a class="sc" href="#filiere-cidricole"><div class="thumb" data-th="3"></div><h3>Filière cidricole</h3><p>Cahiers des charges des appellations, registres de cave, audits qualité.</p><span class="more">Voir la page secteur →</span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="testi tbdbox">
+    <span class="tbd">Provisoire : exemple fictif, aucun client à ce jour</span>
+    <q>Nous avons répondu à notre dernier appel d'offres avec une matrice de conformité complète dès le deuxième jour.</q>
+    <div class="note">Nom, fonction, entreprise : à remplacer par un témoignage réel après les pilotes.</div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
+  <div><h2>Questions fréquentes</h2><p class="lede">Une autre question ? <a href="#contact">Écrivez-nous</a>.</p></div>
+  <div>
+    <details open><summary>Mes documents servent-ils à entraîner une IA ?</summary><p>Non. Les modèles Mistral sont utilisés sous clause de non-conservation : vos questions et vos documents ne sont ni gardés ni utilisés pour entraîner un modèle.</p></details>
+    <details><summary>Où sont hébergées mes données ?</summary><p>Dans l'Union européenne, chez un hébergeur européen. Un contrat de sous-traitance RGPD (DPA) est signé avec chaque client.</p></details>
+    <details><summary>Quels types de documents sont pris en charge ?</summary><p>PDF, Word, Excel, PowerPoint, e-mails, images et scans. Les tableaux complexes et les formules scientifiques sont lus par reconnaissance de caractères (OCR).</p></details>
+    <details><summary>Que se passe-t-il si la réponse n'est pas dans mes documents ?</summary><p>L'assistant l'indique clairement au lieu d'inventer. Ces questions sans réponse sont suivies : elles montrent les documents qui manquent.</p></details>
+    <details><summary>Faut-il déplacer nos fichiers ou changer d'outils ?</summary><p>Non. L'assistant se connecte à vos sources existantes et suit leurs mises à jour. Vos équipes l'utilisent depuis un navigateur.</p></details>
+    <details><summary>Que deviennent mes données à la fin du contrat ?</summary><p>Elles vous sont restituées sur demande, puis supprimées de nos serveurs.</p></details>
+  </div>
+</div></section>
+</main>
+
+<main id="cidricole" hidden>
+<section class="band"><div class="wrap hero">
+  <div>
+    <div class="crumbs"><a href="#accueil">Axiome Labs</a> · Secteurs · Filière cidricole</div>
+    <h1>La mémoire de votre cidrerie, en une question.</h1>
+    <p class="lede">Cahiers des charges des appellations, itinéraires techniques, registres de cave, audits : l'assistant répond à partir de vos documents et cite l'article ou la page.</p>
+    <a class="btn pri" href="#contact">Nous contacter</a>
+  </div>
+  <div class="frame"><div class="orch" id="orch" aria-hidden="true"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="pre">Ce que vos équipes demandent déjà</div>
+  <h2>Des questions précises, des réponses sourcées.</h2>
+  <div class="qs">
+    <div><q>Quelle est la teneur minimale en sucre exigée pour notre pommeau ?</q><span>Cahier des charges de l'appellation, article cité</span></div>
+    <div><q>Qu'avions-nous fait au verger après la grêle de 2019 ?</q><span>Carnets de verger et comptes rendus internes</span></div>
+    <div><q>Quels fûts ont été remplis en 2015, et avec quelles eaux-de-vie ?</q><span>Registres de cave</span></div>
+    <div><q>Quelles preuves avons-nous pour l'exigence 4.3 de ce client ?</q><span>Procédures HACCP, analyses, référentiels IFS ou BRC</span></div>
+    <div><q>Quand le cahier des charges a-t-il changé sur ce point, et pourquoi ?</q><span>Archives des décisions, avis de l'INAO</span></div>
+    <div><q>Qu'ont montré nos essais sur la clarification enzymatique ?</q><span>Comptes rendus d'essais, publications techniques</span></div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>Pour chaque acteur de la filière.</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Qui</th><th>Ce que l'assistant apporte</th><th>Documents utilisés</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Qui"><b>Producteurs fermiers et artisans</b></td><td data-l="Apport">Un appui réglementaire et technique au quotidien</td><td data-l="Documents">Cahiers des charges AOP et IGP, étiquetage, fiches techniques</td></tr>
+      <tr><td data-l="Qui"><b>Distilleries et maisons de calvados</b></td><td data-l="Apport">Mémoire de cave, traçabilité des lots, préparation des audits</td><td data-l="Documents">Registres de cave, analyses, historiques de millésimes</td></tr>
+      <tr><td data-l="Qui"><b>Cidreries</b></td><td data-l="Apport">Réponses rapides aux cahiers des charges clients, GMS et export</td><td data-l="Documents">Procédures qualité, fiches produits, référentiels</td></tr>
+      <tr><td data-l="Qui"><b>Coopératives</b></td><td data-l="Apport">Une base de connaissance partagée pour adhérents et techniciens</td><td data-l="Documents">Itinéraires techniques, variétés, conseils de taille</td></tr>
+      <tr><td data-l="Qui"><b>Interprofessions, ODG, instituts</b></td><td data-l="Apport">Veille réglementaire, réponses aux adhérents, archives des décisions</td><td data-l="Documents">Textes réglementaires, plans de contrôle, essais</td></tr>
+    </tbody>
+  </table></div>
+  <div class="trio">
+    <div><h3>Une base filière mutualisée</h3><p>Pour les structures collectives : les textes communs partagés entre adhérents, plus un espace privé par entreprise.</p></div>
+    <div><h3>Transmettre le savoir-faire</h3><p>Ce que savent les anciens reste accessible aux nouveaux salariés et aux repreneurs.</p></div>
+    <div><h3>Des secrets bien gardés</h3><p>Recettes et assemblages restent cloisonnés : un technicien de verger ne voit pas forcément les prix.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center">
+  <div>
+    <h2>Rencontrons-nous au SIVAL.</h2>
+    <p class="lede">Venez poser vos propres questions à l'assistant, en direct sur des cahiers des charges d'appellations.</p>
+    <p class="note"><span class="tbd">Provisoire</span> Angers, janvier 2027 : dates et présence sur le salon à confirmer.</p>
+  </div>
+  <div><a class="btn pri" href="#contact">Nous contacter</a></div>
+</div></section>
+</main>
+
+<section class="band close" id="contact" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Vos documents ont déjà les réponses.</h2>
+  <p class="lede">Dites-nous quels documents vous font perdre du temps. Nous revenons vers vous sous 48 h ouvrées.</p>
+  <form id="f" novalidate>
+    <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+    <label>Entreprise<input id="f-ent" name="entreprise" autocomplete="organization" required></label>
+    <label class="full">E-mail professionnel<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+    <label class="full">Message<textarea id="f-msg" name="message" rows="4"></textarea></label>
+    <div class="full"><button class="btn pri" type="submit">Nous contacter</button></div>
+    <div class="ok" id="ok" hidden></div>
+  </form>
+  <p class="mail">contact@axiome-labs.fr <span class="tbd">Adresse provisoire</span></p>
+</div></section>
+
+<footer class="band dark"><div class="wrap foot">
+  <div><a class="brand" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6f432"/><path d="M9 23 16 8l7 15" fill="none" stroke="#0d2b1f" stroke-width="3.2" stroke-linejoin="round"/><rect x="11.5" y="17" width="9" height="3.4" rx="1" fill="#0d2b1f"/></svg>Axiome Labs</a><span class="note">Assistants IA sur vos documents, hébergés en Europe. Rennes, Bretagne <span class="tbd">Provisoire</span></span></div>
+  <div><b>Produit</b><a href="#produit">Fonctionnalités</a><a href="#securite">Sécurité</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions fréquentes</a></div>
+  <div><b>Cas d'usage</b><a href="#cas">Analyse de CCTP</a><a href="#cas">Recherche bibliographique</a></div>
+  <div><b>Secteurs</b><a href="#secteurs">BTP et bureaux d'études</a><a href="#secteurs">R&amp;D et instituts</a><a href="#secteurs">Cabinets de conseil</a><a href="#filiere-cidricole">Filière cidricole</a></div>
+  <div><b>Société</b><a href="#contact">Contact</a><a href="#accueil">Mentions légales</a><a href="#accueil">Confidentialité</a></div>
+</div>
+<div class="wrap mark" aria-hidden="true"><svg viewBox="0 0 1000 178"><text x="2" y="150" font-size="190" textLength="996" lengthAdjust="spacingAndGlyphs">Axiome Labs</text></svg></div>
+<div class="wrap legal"><span>© 2026 Axiome Labs. Tous droits réservés.</span><span>Hébergé dans l'Union européenne</span></div>
+</footer>
+
+<script>
+{
+/* vidéo de démonstration (à intégrer) */
+document.getElementById('bigplay').addEventListener('click',()=>{document.getElementById('vmsg').hidden=false});
+
+/* fonctionnalités */
+const tabs=[...document.querySelectorAll('.fi')],wins=[...document.querySelectorAll('#fview>div')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false'));wins.forEach(w=>w.hidden=w.dataset.p!==t.dataset.p)}));
+
+/* illustrations isométriques des étapes */
+const cube=(x,y,s,h,fill)=>`<path d="M${x} ${y}L${x+s} ${y+s/2}L${x} ${y+s}L${x-s} ${y+s/2}Z" fill="${fill||'var(--bg)'}"/><path d="M${x-s} ${y+s/2}L${x} ${y+s}L${x} ${y+s+h}L${x-s} ${y+s/2+h}Z" fill="${fill||'var(--zone)'}"/><path d="M${x} ${y+s}L${x+s} ${y+s/2}L${x+s} ${y+s/2+h}L${x} ${y+s+h}Z" fill="${fill||'var(--bg)'}"/>`;
+const g=c=>`<svg viewBox="0 0 240 150" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none">${c}</g></svg>`;
+const L='#c6f432';
+const grid3=()=>{let o='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=120+(c-r)*30,y=24+(c+r)*15;o+=cube(x,y,26,14,(r==1&&c==2)?L:null)}return o};
+const ILL=[
+ g(cube(120,82,56,7)+cube(120,68,56,7)+cube(120,54,56,7,L)+cube(120,40,56,7)),
+ g('<path d="M60 60L120 92M180 60L120 92M120 34L120 92" stroke-dasharray="3 4"/>'+cube(60,36,22,20)+cube(180,36,22,20)+cube(120,10,22,20)+cube(120,72,30,28,L)),
+ g(grid3()),
+ g(`<path d="M40 62L130 17L200 52L110 97Z" fill="var(--bg)"/><path d="M40 62L110 97L110 107L40 72Z" fill="var(--zone)"/><path d="M110 97L200 52L200 62L110 107Z" fill="var(--bg)"/><path d="M75 62L125 37M86 70L141 43"/><path d="M100 74L150 49" stroke="${L}" stroke-width="6" stroke-linecap="round"/><circle cx="172" cy="96" r="10" fill="var(--bg)"/><path d="M154 132c3-13 10-19 18-19s15 6 18 19" fill="var(--bg)"/>`)
+];
+document.querySelectorAll('.ill').forEach(e=>e.innerHTML=ILL[+e.dataset.ill]);
+
+/* vignettes des secteurs */
+const TH=[
+ `<rect width="320" height="200" fill="#0d2b1f"/><g stroke="#c6f432" stroke-width="2" fill="none"><path d="M40 170V90l60-40 60 40v80M100 50v-20M140 170V110h60v60M200 110l40-30 40 30v60"/></g><g fill="#c6f432"><rect x="62" y="110" width="16" height="16"/><rect x="122" y="110" width="16" height="16" opacity=".5"/></g>`,
+ `<rect width="320" height="200" fill="#c6f432"/><g fill="none" stroke="#0d2b1f" stroke-width="2"><path d="M130 40h40M140 40v50l-40 70h120l-40-70V40"/><circle cx="150" cy="130" r="6"/><circle cx="172" cy="142" r="4"/></g><text x="196" y="80" font-family="serif" font-style="italic" font-size="22" fill="#0d2b1f">∑</text>`,
+ `<rect width="320" height="200" fill="#eef3e6"/><g fill="#0d2b1f"><rect x="60" y="120" width="34" height="50" rx="3"/><rect x="110" y="90" width="34" height="80" rx="3"/><rect x="160" y="60" width="34" height="110" rx="3"/></g><rect x="210" y="34" width="34" height="136" rx="3" fill="#c6f432" stroke="#0d2b1f" stroke-width="2"/>`,
+ `<rect width="320" height="200" fill="#0d2b1f"/><path d="M0 150Q160 110 320 150V200H0Z" fill="#164430"/><rect x="156" y="104" width="8" height="50" fill="#5a3a22"/><circle cx="160" cy="92" r="34" fill="#2f7a4a"/><circle cx="142" cy="100" r="20" fill="#3d8f55"/><circle cx="178" cy="80" r="18" fill="#4fa463"/><g fill="#c6f432"><circle cx="150" cy="86" r="5"/><circle cx="172" cy="100" r="5"/><circle cx="160" cy="70" r="5"/><circle cx="138" cy="104" r="5"/></g>`
+];
+document.querySelectorAll('.thumb').forEach(e=>e.innerHTML=`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${TH[+e.dataset.th]}</svg>`);
+
+/* verger de la page secteur */
+const orch=document.getElementById('orch');
+const drawOrch=()=>{const W=orch.clientWidth,H=orch.clientHeight;if(!W)return;let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ let o=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f432"/><stop offset="1" stop-color="#8fd45a"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+ o+=`<path d="M0 ${H*.62} Q${W*.3} ${H*.5} ${W*.6} ${H*.6} T${W} ${H*.55} V${H} H0Z" fill="#2f7a4a"/><path d="M0 ${H*.75} Q${W*.4} ${H*.66} ${W} ${H*.74} V${H} H0Z" fill="#1d5235"/>`;
+ const tree=(x,y,k)=>{let t=`<rect x="${x-3*k}" y="${y-4*k}" width="${6*k}" height="${34*k}" rx="${2*k}" fill="#5a3a22"/><circle cx="${x}" cy="${y-18*k}" r="${26*k}" fill="#4f9a45"/><circle cx="${x-14*k}" cy="${y-10*k}" r="${16*k}" fill="#62b04f"/><circle cx="${x+12*k}" cy="${y-28*k}" r="${15*k}" fill="#86c95a"/>`;
+  for(let i=0;i<7;i++){const a=r()*6.28,d=r()*22*k;t+=`<circle cx="${x+Math.cos(a)*d}" cy="${y-18*k+Math.sin(a)*d*.8}" r="${3.4*k}" fill="${r()<.5?'#e2342b':'#ffd23f'}"/>`}return t};
+ const n=Math.max(3,Math.round(W/120));for(let i=0;i<n;i++)o+=tree((i+.5)*W/n,H*.64,.95);
+ const m=Math.max(2,Math.round(W/190));for(let i=0;i<m;i++)o+=tree((i+.5)*W/m+20,H*.88,1.6);
+ const bx=W*.58,by=H*.1,bw=Math.min(170,W*.32);
+ o+=`<g transform="translate(${bx} ${by})"><rect width="${bw}" height="${bw*.62}" rx="6" fill="#fff"/><rect x="10" y="12" width="${bw*.55}" height="7" rx="3" fill="#dfe6da"/><rect x="10" y="26" width="${bw-20}" height="9" rx="2" fill="#c6f432"/><rect x="10" y="42" width="${bw*.7}" height="7" rx="3" fill="#dfe6da"/><rect x="10" y="${bw*.62-22}" width="22" height="14" rx="3" fill="#0d2b1f"/><text x="21" y="${bw*.62-11.5}" text-anchor="middle" font-size="10" font-weight="700" font-family="Geist,sans-serif" fill="#c6f432">1</text></g>`;
+ orch.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${o}</svg>`};
+const roOrch=new ResizeObserver(drawOrch);roOrch.observe(orch);
+
+/* routage : page secteur */
+const home=document.getElementById('home'),cid=document.getElementById('cidricole');
+const route=()=>{const h=location.hash.slice(1);const sec=h==='filiere-cidricole';
+ const wasSec=!cid.hidden;cid.hidden=!sec;home.hidden=sec;
+ if(sec){window.scrollTo(0,0);return}
+ if(wasSec&&h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}};
+window.addEventListener('hashchange',route);route();
+
+/* formulaire de contact (maquette) */
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const nom=document.getElementById('f-nom').value.trim(),mail=document.getElementById('f-mail').value.trim();
+ ok.hidden=false;
+ if(!nom||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ok.textContent="Merci d'indiquer votre nom et une adresse e-mail valide.";return}
+ ok.textContent=`Merci ${nom}. Maquette : ce message n'est pas encore envoyé. Le formulaire sera relié à la messagerie de l'équipe à la mise en ligne.`});
+}
+</script>
