@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { EASE } from "./motion";
 
-const VIDEO_SRC = "/videos/axiome-labs-demo.mp4";
+const VIDEO_SRC = "/videos/cambium-labs-demo.mp4";
 
 function PlayIcon() {
   return (

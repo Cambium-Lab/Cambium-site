@@ -19,7 +19,7 @@ const QA = [
   ],
   [
     "Tous mes collègues verront-ils tous les documents ?",
-    "Non. Les droits sont définis par rôle : chacun ne voit que ce qu'il voit déjà dans vos outils, ou ce que vous décidez avec nous. Les prix, les recettes ou les dossiers RH restent réservés aux personnes concernées.",
+    "Non. Les droits sont définis par rôle : chacun ne voit que ce qu'il voit déjà dans vos outils, ou ce que vous décidez avec nous. Les marges, les données R&D ou les dossiers RH restent réservés aux personnes concernées.",
   ],
   [
     "Quels types de documents sont pris en charge ?",

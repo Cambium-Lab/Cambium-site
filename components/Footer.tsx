@@ -24,8 +24,8 @@ export function Contact() {
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: "Produit", links: [["/#produit", "Fonctionnalités"], ["/#bibliotheques", "Bibliothèques"], ["/#methode", "Méthode"], ["/#securite", "Sécurité"], ["/#gains", "Temps gagné"], ["/#tarifs", "Tarifs"], ["/#faq", "Questions fréquentes"]] },
-  { title: "Secteurs", links: [["/secteurs/filiere-cidricole", "Filière cidricole"], ["/#secteurs", "R&D et instituts"], ["/#secteurs", "Cabinets de conseil"], ["/#secteurs", "BTP et bureaux d'études"]] },
-  { title: "Société", links: [["#contact", "Contact"], ["/", "Mentions légales"], ["/", "Confidentialité"]] },
+  { title: "Secteurs", links: [["/#secteurs", "R&D et instituts"], ["/#secteurs", "Cabinets de conseil"], ["/#secteurs", "BTP et bureaux d'études"], ["/secteurs/filiere-cidricole", "Agroalimentaire"]] },
+  { title: "Société", links: [["#contact", "Contact"], ["/mentions-legales", "Mentions légales"], ["/confidentialite", "Confidentialité"]] },
 ];
 
 export function Footer() {

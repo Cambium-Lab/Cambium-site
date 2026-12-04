@@ -1,147 +1,132 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
 import { EASE } from "./motion";
 
-type Apple = { cx: number; cy: number; red: boolean };
-type Tree = { x: number; y: number; k: number; apples: Apple[] };
+// Illustration de la page filière, dans le style du brand board :
+// verger géométrique en rangs sur fond forêt, et une réponse citée posée dessus.
 
-/** Verger de la page secteur : redessiné à la taille du cadre, arbres et pommes animés. */
+const W = 560;
+const H = 420;
+const FOREST = "#0d2b1f";
+const FOREST2 = "#164430";
+const LIME = "#c6f432";
+const LINE = "#e3e9e0";
+const MUTE = "#5b6860";
+const MONO = { fontFamily: "var(--mono), ui-monospace, monospace" };
+
+type Tree = { x: number; y: number; r: number; tone: string; fruit: boolean };
+
+// Trois rangs qui s'éloignent : plus petits, plus sombres, plus serrés vers l'horizon.
+const ROWS = [
+  { y: 268, r: 15, n: 11, tone: "#1a4a33" },
+  { y: 318, r: 22, n: 8, tone: "#22603f" },
+  { y: 388, r: 32, n: 6, tone: "#2c744c" },
+];
+const TREES: Tree[] = ROWS.flatMap((row, ri) =>
+  Array.from({ length: row.n }, (_, i) => ({
+    x: ((i + 0.5 + (ri % 2) * 0.35) * W) / row.n,
+    y: row.y,
+    r: row.r,
+    tone: row.tone,
+    fruit: (i + ri) % 3 === 0,
+  })),
+);
+
 export function Orchard() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<{ W: number; H: number } | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => {
-      const W = el.clientWidth;
-      const H = el.clientHeight;
-      if (W) setSize((s) => (s && s.W === W && s.H === H ? s : { W, H }));
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const trees = useMemo(() => {
-    if (!size) return [];
-    const { W, H } = size;
-    let seed = 7;
-    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const make = (x: number, y: number, k: number): Tree => {
-      const apples: Apple[] = [];
-      for (let i = 0; i < 7; i++) {
-        const a = r() * 6.28;
-        const d = r() * 22 * k;
-        apples.push({ cx: x + Math.cos(a) * d, cy: y - 18 * k + Math.sin(a) * d * 0.8, red: r() < 0.5 });
-      }
-      return { x, y, k, apples };
-    };
-    const out: Tree[] = [];
-    const n = Math.max(3, Math.round(W / 120));
-    for (let i = 0; i < n; i++) out.push(make(((i + 0.5) * W) / n, H * 0.64, 0.95));
-    const m = Math.max(2, Math.round(W / 190));
-    for (let i = 0; i < m; i++) out.push(make(((i + 0.5) * W) / m + 20, H * 0.88, 1.6));
-    return out;
-  }, [size]);
-
   return (
     <div className="frame">
-      <div className="orch" ref={ref} aria-hidden="true">
-        {size && (
-          <svg viewBox={`0 0 ${size.W} ${size.H}`} preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#c6f432" />
-                <stop offset="1" stopColor="#8fd45a" />
-              </linearGradient>
-            </defs>
-            <rect width={size.W} height={size.H} fill="url(#sky)" />
-            <Hills W={size.W} H={size.H} />
-            {trees.map((t, i) => (
-              <motion.g
-                key={i}
-                style={{ transformOrigin: `${t.x}px ${t.y + 30 * t.k}px` }}
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 180, damping: 16, delay: 0.3 + i * 0.08 }}
-              >
-                <rect x={t.x - 3 * t.k} y={t.y - 4 * t.k} width={6 * t.k} height={34 * t.k} rx={2 * t.k} fill="#5a3a22" />
-                <circle cx={t.x} cy={t.y - 18 * t.k} r={26 * t.k} fill="#4f9a45" />
-                <circle cx={t.x - 14 * t.k} cy={t.y - 10 * t.k} r={16 * t.k} fill="#62b04f" />
-                <circle cx={t.x + 12 * t.k} cy={t.y - 28 * t.k} r={15 * t.k} fill="#86c95a" />
-                {t.apples.map((a, j) => (
-                  <motion.circle
-                    key={j}
-                    cx={a.cx}
-                    cy={a.cy}
-                    r={3.4 * t.k}
-                    fill={a.red ? "#e2342b" : "#ffd23f"}
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    style={{ transformOrigin: `${a.cx}px ${a.cy}px` }}
-                    transition={{ duration: 0.3, delay: 0.9 + i * 0.08 + j * 0.04 }}
-                  />
-                ))}
-              </motion.g>
+      <div className="orch" aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice">
+          <defs>
+            <pattern id="orch-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.2" fill="#244d38" />
+            </pattern>
+          </defs>
+          <rect width={W} height={H} fill={FOREST} />
+          <rect width={W} height={H} fill="url(#orch-dots)" />
+          <path d={`M0 250C140 236 420 236 ${W} 248V${H}H0Z`} fill={FOREST2} />
+          {[0, 1, 2].map((i) => (
+            <path key={i} d={`M0 ${282 + i * 52}C180 ${270 + i * 52} 380 ${270 + i * 52} ${W} ${280 + i * 52}`} stroke="#1f5a3d" strokeWidth="1.5" fill="none" />
+          ))}
+
+          {TREES.map((t, i) => (
+            <motion.g
+              key={i}
+              style={{ transformOrigin: `${t.x}px ${t.y + t.r}px` }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.2 + i * 0.03 }}
+            >
+              <rect x={t.x - t.r * 0.08} y={t.y} width={t.r * 0.16} height={t.r * 0.9} rx={t.r * 0.06} fill="#0a2418" />
+              <circle cx={t.x} cy={t.y - t.r * 0.2} r={t.r} fill={t.tone} />
+              {t.fruit && (
+                <>
+                  <circle cx={t.x - t.r * 0.35} cy={t.y - t.r * 0.1} r={t.r * 0.13} fill={LIME} />
+                  <circle cx={t.x + t.r * 0.3} cy={t.y - t.r * 0.5} r={t.r * 0.13} fill={LIME} />
+                </>
+              )}
+            </motion.g>
+          ))}
+
+          {/* Page source, derrière la réponse */}
+          <motion.g
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.6 }}
+          >
+            <g transform="rotate(-5 150 120)">
+              <rect x="56" y="40" width="190" height="190" rx="10" fill="#dfe7da" />
+              <text x="72" y="62" fontSize="9" fill={MUTE} style={MONO}>
+                Cahier des charges · art. 7
+              </text>
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                <rect key={i} x="72" y={78 + i * 14} width={i % 3 === 2 ? 100 : 156} height="5" rx="2.5" fill="#c9d4c3" />
+              ))}
+              <rect x="70" y="117" width="160" height="10" rx="2" fill={LIME} opacity=".55" />
+            </g>
+          </motion.g>
+
+          {/* Réponse citée */}
+          <motion.g
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.9 }}
+          >
+            <rect x="214" y="70" width="300" height="160" rx="12" fill={FOREST} opacity=".35" transform="translate(0 8)" />
+            <rect x="214" y="70" width="300" height="160" rx="12" fill="#fff" />
+            <text x="234" y="96" fontSize="10" fill={MUTE} style={MONO}>
+              « Teneur minimale en sucre exigée ? »
+            </text>
+            <rect x="234" y="112" width="250" height="6" rx="3" fill={LINE} />
+            <motion.rect
+              x="232"
+              y="126"
+              height="12"
+              rx="3"
+              fill={LIME}
+              initial={{ width: 0 }}
+              animate={{ width: 210 }}
+              transition={{ duration: 0.8, ease: "easeInOut", delay: 1.4 }}
+            />
+            <rect x="234" y="148" width="230" height="6" rx="3" fill={LINE} />
+            <rect x="234" y="162" width="150" height="6" rx="3" fill={LINE} />
+            <line x1="234" y1="186" x2="494" y2="186" stroke={LINE} />
+            {[1, 2].map((n, i) => (
+              <g key={n} transform={`translate(${234 + i * 118} 198)`}>
+                <rect width="110" height="20" rx="5" fill="none" stroke={LINE} />
+                <rect x="4" y="3" width="14" height="14" rx="3.5" fill={FOREST} />
+                <text x="11" y="13.4" textAnchor="middle" fontSize="9" fontWeight="600" fill={LIME} style={{ fontFamily: "var(--sans)" }}>
+                  {n}
+                </text>
+                <text x="24" y="13.5" fontSize="8.5" fill={MUTE} style={MONO}>
+                  {n === 1 ? "Cahier_AOP · p. 4" : "Fiche_tech · p. 2"}
+                </text>
+              </g>
             ))}
-            <Card W={size.W} H={size.H} />
-          </svg>
-        )}
+          </motion.g>
+        </svg>
       </div>
     </div>
-  );
-}
-
-function Hills({ W, H }: { W: number; H: number }) {
-  return (
-    <>
-      <path d={`M0 ${H * 0.62} Q${W * 0.3} ${H * 0.5} ${W * 0.6} ${H * 0.6} T${W} ${H * 0.55} V${H} H0Z`} fill="#2f7a4a" />
-      <path d={`M0 ${H * 0.75} Q${W * 0.4} ${H * 0.66} ${W} ${H * 0.74} V${H} H0Z`} fill="#1d5235" />
-    </>
-  );
-}
-
-/** Carte « réponse citée » posée sur le verger. */
-function Card({ W, H }: { W: number; H: number }) {
-  const bx = W * 0.58;
-  const by = H * 0.1;
-  const bw = Math.min(170, W * 0.32);
-  const bh = bw * 0.62;
-  return (
-    <motion.g
-      initial={{ opacity: 0, y: -16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: EASE, delay: 1.2 }}
-    >
-      <g transform={`translate(${bx} ${by})`}>
-        <rect width={bw} height={bh} rx="6" fill="#fff" />
-        <rect x="10" y="12" width={bw * 0.55} height="7" rx="3" fill="#dfe6da" />
-        <motion.rect
-          x="10"
-          y="26"
-          height="9"
-          rx="2"
-          fill="#c6f432"
-          initial={{ width: 0 }}
-          animate={{ width: bw - 20 }}
-          transition={{ duration: 0.8, ease: "easeInOut", delay: 1.7 }}
-        />
-        <rect x="10" y="42" width={bw * 0.7} height="7" rx="3" fill="#dfe6da" />
-        <rect x="10" y={bh - 22} width="22" height="14" rx="3" fill="#0d2b1f" />
-        <text
-          x="21"
-          y={bh - 11.5}
-          textAnchor="middle"
-          fontSize="10"
-          fontWeight="700"
-          style={{ fontFamily: "var(--sans)" }}
-          fill="#c6f432"
-        >
-          1
-        </text>
-      </g>
-    </motion.g>
   );
 }

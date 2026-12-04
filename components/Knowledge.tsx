@@ -18,7 +18,7 @@ const SOURCES: Src[] = [
   },
   {
     name: "Registres et carnets",
-    meta: "Cave, verger, lots · 612 fichiers",
+    meta: "Production, terrain, lots · 612 fichiers",
     icon: <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" />,
   },
   {
@@ -28,7 +28,7 @@ const SOURCES: Src[] = [
   },
   {
     name: "Réglementaire",
-    meta: "Composée pour vous · AOP, IGP, UE",
+    meta: "Composée pour vous · normes, UE",
     tag: "Ajoutée par Cambium Labs",
     icon: <path d="M4 20V6l8-3 8 3v14M8 20v-8M12 20v-8M16 20v-8M3 20h18" />,
   },
@@ -52,7 +52,7 @@ const TEAMS: { name: string; access: string; icons: React.ReactNode[] }[] = [
     icons: [<path key="a" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />, <path key="b" d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6" />],
   },
   {
-    name: "Chai et production",
+    name: "Production",
     access: "Toute l'équipe",
     icons: [<path key="a" d="M7 3h10l1 4v10l-1 4H7l-1-4V7zM6 9h12M6 15h12" />, <path key="b" d="M12 21c-4 0-7-3-7-7 0-6 7-11 7-11s7 5 7 11c0 4-3 7-7 7z" />],
   },
