@@ -128,8 +128,8 @@ function Sources() {
             <span>pour une mise en service, en général</span>
           </Item>
           <Item>
-            <CountUp to={1500} suffix={" €"} />
-            <span>HT pour démarrer, pilote inclus</span>
+            <CountUp to={3000}suffix={" €"} />
+            <span>HT le pilote de 60 jours, déduit de la 1re année</span>
           </Item>
         </Stagger>
       </div>
@@ -192,8 +192,8 @@ function Method() {
 
 const GAINS = [
   { task: "Retrouver le prix fait à un client il y a 3 ans", hand: "45 min", ax: "1 min", ratio: 1 / 45, factor: "÷ 45" },
-  { task: "Vérifier une exigence d'un cahier des charges AOP", hand: "30 min", ax: "2 min", ratio: 2 / 30, factor: "÷ 15" },
-  { task: "Préparer un audit IFS ou BRC", hand: "2 jours", ax: "½ journée", ratio: 1 / 4, factor: "÷ 4" },
+  { task: "Vérifier une exigence d'un cahier des charges client", hand: "30 min", ax: "2 min", ratio: 2 / 30, factor: "÷ 15" },
+  { task: "Préparer un audit qualité ou de certification", hand: "2 jours", ax: "½ journée", ratio: 1 / 4, factor: "÷ 4" },
   { task: "Faire l'état de l'art sur 300 articles", hand: "5 jours", ax: "1 jour", ratio: 1 / 5, factor: "÷ 5" },
 ];
 
@@ -250,9 +250,8 @@ function Gains() {
             </div>
           ))}
         </div>
-        <p className="note" style={{ marginTop: 18 }}>
-          Ordres de grandeur estimés. Chaque ligne a sa propre échelle : la barre du haut représente la durée à
-          la main.
+        <p className="note gnote">
+          Ordres de grandeur estimés. Chaque ligne a sa propre échelle : la barre du haut représente la durée à la main.
         </p>
       </div>
     </section>
@@ -264,7 +263,7 @@ function Gains() {
 const GUARANTEES: [string, string, React.ReactNode][] = [
   [
     "Cloisonné entre collègues",
-    "Chaque rôle a ses droits : le technicien de verger ne voit pas les prix, le commercial ne voit pas les recettes.",
+    "Chaque rôle a ses accès : le technicien terrain ne voit pas les marges, le commercial ne voit pas les données R&D.",
     <>
       <rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
       <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
@@ -335,7 +334,7 @@ function Security() {
           <div className="pre">Sécurité</div>
           <h2>Vos documents restent les vôtres.</h2>
           <p className="lede">
-            Recettes, assemblages, prix clients, résultats d&apos;essais : tout est confidentiel, y compris
+            Formulations, marges, prix clients, résultats d&apos;essais : tout est confidentiel, y compris
             entre collègues. La sécurité fait partie du produit, pas d&apos;une option.
           </p>
           <p className="limits">
@@ -358,7 +357,7 @@ function Pricing() {
         <Reveal>
           <div className="pre">Tarifs</div>
           <h2>Des prix affichés. Un pilote pour commencer.</h2>
-          <p className="lede">Choisissez l&apos;exemple le plus proche de votre situation.</p>
+          <p className="lede">Trois offres, des modules à la carte. Prix HT par mois.</p>
         </Reveal>
         <Reveal delay={0.1}>
           <PricingPlans />
@@ -382,17 +381,9 @@ function Sectors() {
       <div className="wrap">
         <Reveal>
           <h2>Secteurs</h2>
-          <p className="lede">Notre expertise : l&apos;agriculture et l&apos;agroalimentaire, à commencer par la filière cidricole.</p>
+          <p className="lede">Partout où le savoir de l&apos;entreprise dort dans ses documents.</p>
         </Reveal>
         <Stagger className="cards" gap={0.1}>
-          <Item>
-            <Link className="sc" href="/secteurs/filiere-cidricole">
-              <div className="thumb" dangerouslySetInnerHTML={{ __html: SECTOR_THUMBS[3] }} />
-              <h3>Filière cidricole</h3>
-              <p>Cahiers des charges des appellations, registres de cave, audits qualité.</p>
-              <span className="more">Voir la page secteur →</span>
-            </Link>
-          </Item>
           {SECTORS.map(([title, text, th]) => (
             <Item className="sc" key={title}>
               <div className="thumb" dangerouslySetInnerHTML={{ __html: SECTOR_THUMBS[th] }} />
@@ -400,6 +391,14 @@ function Sectors() {
               <p>{text}</p>
             </Item>
           ))}
+          <Item>
+            <Link className="sc" href="/secteurs/filiere-cidricole">
+              <div className="thumb" dangerouslySetInnerHTML={{ __html: SECTOR_THUMBS[3] }} />
+              <h3>Agroalimentaire et filières</h3>
+              <p>Cahiers des charges, référentiels qualité, traçabilité. Exemple : la filière cidricole.</p>
+              <span className="more">Voir l&apos;exemple →</span>
+            </Link>
+          </Item>
         </Stagger>
       </div>
     </section>

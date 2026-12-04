@@ -15,7 +15,7 @@ const FEATURES = [
   },
   {
     title: "Cloisonné entre collègues",
-    text: "Chacun ne voit que ce que son rôle lui permet de voir : le technicien n'accède pas aux prix, le commercial pas aux recettes.",
+    text: "Chacun ne voit que ce que son rôle lui permet de voir : le technicien terrain n'accède pas aux marges, le commercial pas aux données R&D.",
   },
   {
     title: "Vos documents et nos bibliothèques",
@@ -37,12 +37,12 @@ function Preview({ i }: { i: number }) {
     return (
       <>
         <div className="wt">
-          <span>« Quel prix avions-nous fait aux Vergers du Couesnon en 2023 ? »</span>
+          <span>« Quel prix avions-nous fait à la société Martin en 2023 ? »</span>
           <span>1 recherche</span>
         </div>
         <div className="wb">
           <div>
-            En 2023, <b>18 400 bouteilles</b> de cidre brut à <b>2,35 € HT</b> la bouteille{" "}
+            En 2023, <b>12 000 unités</b> à <b>4,80 € HT</b> l&apos;unité{" "}
             <span className="cite">1</span>, avec une révision du prix prévue chaque année au 1er mars{" "}
             <span className="cite">2</span>.
           </div>
@@ -54,12 +54,12 @@ function Preview({ i }: { i: number }) {
                 animate={{ backgroundSize: "100% 100%" }}
                 transition={{ duration: 0.9, ease: "easeInOut", delay: 0.3 }}
               >
-                2,35 € HT par bouteille de 75 cl, pour un volume prévisionnel de 18 400 bouteilles
+                4,80 € HT l&apos;unité, pour un volume prévisionnel de 12 000 unités
               </motion.mark>
               . Ce prix est révisable chaque année …
             </p>
           </div>
-          <div className="ex">Contrat_cadre_2023_Vergers_Couesnon.pdf · p. 4 · art. 5 (exemple fictif)</div>
+          <div className="ex">Contrat_cadre_2023_Societe_Martin.pdf · p. 4 · art. 5 (exemple fictif)</div>
         </div>
       </>
     );
@@ -118,8 +118,8 @@ function Preview({ i }: { i: number }) {
       <motion.div className="wb" style={{ gap: 0 }} variants={rows} initial="hidden" animate="show">
         {[
           ["Vos dossiers (Drive, SharePoint, NAS)", "5 762 fichiers", "À jour"],
-          ["Registres de cave et carnets de verger", "612 fichiers", null],
-          ["Bibliothèque réglementaire de la filière", "Cahiers des charges AOP et IGP, textes UE", "À jour"],
+          ["Registres de production et rapports terrain", "612 fichiers", null],
+          ["Bibliothèque réglementaire de votre secteur", "Normes, référentiels, textes UE", "À jour"],
           ["Littérature scientifique, sur demande", "Publications techniques, recherche ciblée", "Connectée"],
         ].map(([n, c, s]) => (
           <motion.div key={n} variants={row} className="wr">
@@ -138,12 +138,12 @@ function Preview({ i }: { i: number }) {
   );
 }
 
-const ROLES = ["Technicien de verger", "Direction"] as const;
+const ROLES = ["Technicien terrain", "Direction"] as const;
 const DOCS: [string, string, boolean, boolean][] = [
-  ["Cahier_des_charges_AOP_Pommeau.pdf", "Réglementaire", true, true],
-  ["Carnet_de_verger_2025.xlsx", "Production", true, true],
-  ["Grille_tarifaire_clients_2027.xlsx", "Commercial", false, true],
-  ["Assemblages_et_recettes.pdf", "Chai", false, true],
+  ["Normes_et_referentiels_2025.pdf", "Réglementaire", true, true],
+  ["Rapports_terrain_2025.xlsx", "Production", true, true],
+  ["Marges_et_grille_tarifaire_2027.xlsx", "Commercial", false, true],
+  ["Donnees_RD_formulations.pdf", "R&D", false, true],
 ];
 
 /** Même entreprise, deux collègues : chacun ne voit que ses documents. */
