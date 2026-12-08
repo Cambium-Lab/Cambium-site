@@ -35,7 +35,6 @@ Maquette en ligne : https://claude.ai/artifact/KPgSCz2tFT61BGcZi1xYHR
 - L'adresse e-mail de contact et la mention « Rennes, Bretagne ».
 - La liste des connecteurs : n'afficher que ceux qui sont livrés.
 - Les dates du SIVAL.
-- Le formulaire : il n'envoie rien pour l'instant. Il faut le relier à une messagerie.
 - Le bandeau « Maquette de travail » en haut de page, à retirer.
 
 ## Portage Next.js (fait le 3 décembre 2026)
@@ -45,3 +44,4 @@ Maquette en ligne : https://claude.ai/artifact/KPgSCz2tFT61BGcZi1xYHR
 - `components/` : `motion.tsx` (Reveal, Stagger, CountUp, barre de lecture), `HeroVideo.tsx`, `Features.tsx`, `Faq.tsx`, `ContactForm.tsx`, `Orchard.tsx`, `illustrations.ts`.
 - Animations : `motion` (le nouveau nom de framer-motion), avec `import { motion } from "motion/react"`. « Réduire les animations » est respecté.
 - Vidéo de démo : `public/videos/axiome-labs-demo.mp4` (1 min), dans le haut de page. Les 2 vidéos de cas d'usage restent à intégrer.
+- Formulaire de contact : `app/actions.ts` envoie la demande à `contact@` via Resend. Variables à définir chez l'hébergeur : `RESEND_API_KEY` et `Domain`.

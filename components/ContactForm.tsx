@@ -1,48 +1,55 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { sendContact } from "@/app/actions";
 
-// Le formulaire n'envoie rien pour l'instant.
-// À relier à une messagerie (Server Action, API d'envoi d'e-mails…) avant la mise en ligne.
 export function ContactForm() {
   const [msg, setMsg] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
+  // onSubmit plutôt que `action` : React viderait le formulaire même en cas d'erreur.
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const nom = String(data.get("nom") ?? "").trim();
-    const mail = String(data.get("email") ?? "").trim();
-    if (!nom || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
-      setMsg("Merci d'indiquer votre nom et une adresse e-mail valide.");
-      return;
-    }
-    setMsg(
-      `Merci ${nom}. L'envoi en ligne arrive bientôt : en attendant, écrivez-nous à contact@cambium-labs.fr.`,
-    );
+    if (pending) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setMsg(null);
+    startTransition(async () => {
+      try {
+        const result = await sendContact(data);
+        if (result.ok) form.reset();
+        setMsg(result.message);
+      } catch {
+        // Réseau coupé, ou page ouverte avant un nouveau déploiement.
+        setMsg("L'envoi a échoué. Rechargez la page ou écrivez-nous à contact@cambium-labs.fr.");
+      }
+    });
   };
 
   return (
-    <form className="contact" noValidate onSubmit={onSubmit}>
+    <form className="contact" method="post" noValidate onSubmit={onSubmit}>
       <label>
         Nom
-        <input name="nom" autoComplete="name" required />
+        <input name="nom" autoComplete="name" maxLength={100} required />
       </label>
       <label>
         Entreprise
-        <input name="entreprise" autoComplete="organization" required />
+        <input name="entreprise" autoComplete="organization" maxLength={150} required />
       </label>
       <label className="full">
         E-mail professionnel
-        <input name="email" type="email" autoComplete="email" required />
+        <input name="email" type="email" autoComplete="email" maxLength={254} required />
       </label>
       <label className="full">
         Message
-        <textarea name="message" rows={4} />
+        <textarea name="message" rows={4} maxLength={5000} />
       </label>
+      {/* Champ piège contre les robots, voir app/actions.ts */}
+      <input name="site_web" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
       <div className="full">
-        <motion.button className="btn pri" type="submit" whileTap={{ scale: 0.97 }}>
-          Nous contacter
+        <motion.button className="btn pri" type="submit" disabled={pending} whileTap={{ scale: 0.97 }}>
+          {pending ? "Envoi en cours…" : "Nous contacter"}
         </motion.button>
       </div>
       <div className="full" role="status" aria-live="polite">
